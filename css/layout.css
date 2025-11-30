@@ -300,10 +300,10 @@
 
 /* Style cards with no-bake badge differently */
 .cookie-card:has(.badge--no-bake) {
-  border-left: 4px solid hsl(120, 40%, 45%);
+  border-left: 4px solid hsl(120, 35%, 60%);
   background: linear-gradient(
     135deg, 
-    hsl(120, 50%, 98%) 0%, 
+    hsl(120, 25%, 97%) 0%, 
     var(--color-cream) 100%
   );
 }
@@ -312,8 +312,8 @@
 .cookie-card:has(.ingredients li:nth-child(n+10)) {
   background: linear-gradient(
     135deg, 
-    var(--color-cream) 0%, 
-    hsl(35, 35%, 97%) 100%
+    hsl(260, 20%, 97%) 0%, 
+    hsl(280, 15%, 96%) 100%
   );
 }
 
@@ -336,20 +336,20 @@
 
 /* Highlight decorated cookie cards */
 .cookie-card:has(.badge--decorated) {
-  border-left: 4px solid hsl(280, 50%, 60%);
+  border-left: 4px solid hsl(280, 40%, 70%);
   background: linear-gradient(
     135deg, 
-    hsl(280, 60%, 98%) 0%, 
+    hsl(280, 30%, 97%) 0%, 
     var(--color-cream) 100%
   );
 }
 
 /* Cards with filling get special accent */
 .cookie-card:has(.badge--filling) {
-  border-left: 4px solid hsl(340, 50%, 60%);
+  border-left: 4px solid hsl(340, 40%, 70%);
   background: linear-gradient(
     135deg, 
-    hsl(340, 60%, 98%) 0%, 
+    hsl(340, 30%, 97%) 0%, 
     var(--color-cream) 100%
   );
 }
