@@ -95,20 +95,27 @@
    3. HERO CARD SPECIAL TREATMENT
    ============================================ */
 
-/* Hero card spans full width on larger screens when multiple columns exist */
+/* Hero card gets same grid treatment as other cards */
 @media (min-width: 48rem) {
   .cookie-grid {
-    /* Ensure we have at least 2 columns before hero spans */
+    /* Standard grid for all cards */
     grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  }
-  
-  .cookie-card--hero {
-    grid-column: 1 / -1;
-    max-width: none;
   }
 }
 
-/* Enhanced hero layout at larger container sizes */
+/* Ensure hero card uses same layout as other cards but with consistent spacing */
+.cookie-card--hero {
+  /* Normal sizing - no special spanning */
+  max-width: none;
+  
+  /* Ensure all text elements have proper spacing */
+  * {
+    margin: 0 !important;
+  }
+}
+
+/* Enhanced hero layout at larger container sizes - DISABLED TO FIX OVERLAP */
+/* 
 @container card (min-width: 48rem) {
   .cookie-card--hero {
     grid-template-columns: 1fr 2fr;
@@ -146,6 +153,7 @@
     aspect-ratio: 1 / 1;
   }
 }
+*/
 
 /* ============================================
    4. CONTAINER QUERIES - CARD RESPONSIVENESS
@@ -153,47 +161,62 @@
 
 /* When cards have enough width (28rem+), switch to horizontal layout */
 @container card (min-width: 28rem) {
+  /* Apply horizontal layout to ALL cards */
   .cookie-card {
     grid-template-columns: auto 1fr;
     grid-template-areas: 
       "header header"
       "media body";
-    gap: clamp(1rem, 3cqw, 2rem);
+    gap: clamp(1rem, 3cqw, 1.5rem);
     align-items: start;
   }
   
   .cookie-card__header {
     grid-area: header;
-    margin-bottom: clamp(0.5rem, 2cqw, 1rem);
+    margin: 0 !important;
+    padding-bottom: clamp(0.5rem, 1cqw, 0.75rem);
   }
   
   .cookie-card__media {
     grid-area: media;
-    width: clamp(8rem, 25cqw, 12rem);
-    margin: 0;
+    width: clamp(8rem, 25cqw, 11rem);
+    margin: 0 !important;
     flex-shrink: 0;
   }
   
   .cookie-card__body {
     grid-area: body;
-    min-width: 0; /* Prevent overflow */
-    display: flex !important; /* Override base grid layout */
+    min-width: 0;
+    display: flex !important;
     flex-direction: column;
-    gap: clamp(0.75rem, 2cqw, 1rem) !important;
+    gap: clamp(0.75rem, 1.5cqw, 1rem) !important;
     align-items: stretch;
   }
   
-  /* Ensure proper spacing for all child elements */
-  .cookie-card__body > * {
-    margin: 0;
-    flex-shrink: 0;
+  /* Reset all margins in card body */
+  .cookie-card__body * {
+    margin: 0 !important;
+  }
+  
+  /* Add consistent spacing between major sections */
+  .cookie-card__description,
+  .cookie-card__badges,
+  .cookie-card__meta,
+  .video-placeholder,
+  .cookie-card__ingredients,
+  .cookie-card__nutrition {
+    margin-bottom: clamp(0.5rem, 1cqw, 0.75rem) !important;
+  }
+  
+  .cookie-card__nutrition {
+    margin-bottom: 0 !important;
   }
 }
 
 /* At larger container widths, give more space to content */
 @container card (min-width: 36rem) {
   .cookie-card__media {
-    width: clamp(10rem, 30cqw, 14rem);
+    width: clamp(9rem, 28cqw, 12rem);
   }
 }
 
@@ -229,60 +252,36 @@
    6. FLUID TYPOGRAPHY
    ============================================ */
 
+/* Global margin reset for all card content to prevent overlap */
+.cookie-card * {
+  margin: 0 !important;
+}
+
 /* Ensure proper text flow and spacing */
 .cookie-card__title {
   word-wrap: break-word;
   hyphens: auto;
-  margin: 0 !important;
 }
 
 .cookie-card__description {
   word-wrap: break-word;
   line-height: 1.6;
-  margin: 0 !important;
-}
-
-.cookie-card__category {
-  margin: 0 !important;
-}
-
-/* Fix potential badge overlapping */
-.cookie-card__badges {
-  margin: 0 !important;
-}
-
-.cookie-card__meta {
-  margin: 0 !important;
-}
-
-.cookie-card__ingredients {
-  margin: 0 !important;
-}
-
-.cookie-card__nutrition {
-  margin: 0 !important;
 }
 
 /* Fix video placeholder spacing */
 .video-placeholder {
-  margin: 0 !important;
   flex-shrink: 0;
 }
 
 /* Fix ingredients list spacing */
 .ingredients {
-  margin: 0 !important;
-  padding-left: 1.5rem; /* Ensure proper list indentation */
-}
-
-.ingredients li {
-  margin: 0 !important;
+  padding-left: 1.5rem;
 }
 
 /* Scale card titles with container width */
 @container card (min-width: 24rem) {
   .cookie-card__title {
-    font-size: clamp(1.25rem, 4cqw, 1.5rem);
+    font-size: clamp(1.2rem, 3.5cqw, 1.4rem);
     line-height: 1.3;
   }
 }
@@ -290,19 +289,8 @@
 /* Scale description text for better readability in wide cards */
 @container card (min-width: 32rem) {
   .cookie-card__description {
-    font-size: clamp(0.9rem, 2.5cqw, 1.1rem);
-    line-height: 1.6;
-  }
-}
-
-/* Ensure adequate spacing between elements */
-@container card (min-width: 28rem) {
-  .cookie-card__body > * {
-    margin-bottom: clamp(0.5rem, 2cqw, 0.75rem);
-  }
-  
-  .cookie-card__body > *:last-child {
-    margin-bottom: 0;
+    font-size: clamp(0.9rem, 2cqw, 1rem);
+    line-height: 1.5;
   }
 }
 
