@@ -55,6 +55,20 @@
 .cookie-card {
   container-type: inline-size;
   container-name: card;
+  /* Ensure proper spacing inheritance */
+  gap: var(--space-md);
+}
+
+/* Fix potential spacing issues in card bodies */
+.cookie-card__body {
+  /* Ensure consistent spacing */
+  gap: var(--space-md);
+}
+
+.cookie-card__body > * {
+  /* Reset margins to prevent overlap */
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 /* ============================================
@@ -63,8 +77,8 @@
 
 .cookie-grid {
   display: grid;
-  /* Intrinsic grid: cards adapt from 20rem to full available space */
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  /* Intrinsic grid: cards adapt from 22rem to full available space */
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
   gap: clamp(1rem, 3vw, 2rem);
   
   /* Prevent ultra-wide layouts from becoming unwieldy */
@@ -101,11 +115,31 @@
     grid-template-areas: 
       "media header"
       "media body";
+    gap: clamp(1.5rem, 3cqw, 2.5rem);
+  }
+  
+  .cookie-card--hero .cookie-card__header {
+    grid-area: header;
+    margin-bottom: clamp(1rem, 2cqw, 1.5rem);
   }
   
   .cookie-card--hero .cookie-card__media {
+    grid-area: media;
     width: 100%;
     max-width: 20rem;
+  }
+  
+  .cookie-card--hero .cookie-card__body {
+    grid-area: body;
+    display: flex !important;
+    flex-direction: column;
+    gap: clamp(1rem, 2cqw, 1.25rem) !important;
+    align-items: stretch;
+  }
+  
+  .cookie-card--hero .cookie-card__body > * {
+    margin: 0;
+    flex-shrink: 0;
   }
   
   .cookie-card--hero .cookie-card__image {
@@ -124,24 +158,35 @@
     grid-template-areas: 
       "header header"
       "media body";
-    gap: clamp(1rem, 2cqw, 1.5rem);
+    gap: clamp(1rem, 3cqw, 2rem);
     align-items: start;
   }
   
   .cookie-card__header {
     grid-area: header;
-    margin-bottom: 0;
+    margin-bottom: clamp(0.5rem, 2cqw, 1rem);
   }
   
   .cookie-card__media {
     grid-area: media;
     width: clamp(8rem, 25cqw, 12rem);
     margin: 0;
+    flex-shrink: 0;
   }
   
   .cookie-card__body {
     grid-area: body;
     min-width: 0; /* Prevent overflow */
+    display: flex !important; /* Override base grid layout */
+    flex-direction: column;
+    gap: clamp(0.75rem, 2cqw, 1rem) !important;
+    align-items: stretch;
+  }
+  
+  /* Ensure proper spacing for all child elements */
+  .cookie-card__body > * {
+    margin: 0;
+    flex-shrink: 0;
   }
 }
 
@@ -184,6 +229,56 @@
    6. FLUID TYPOGRAPHY
    ============================================ */
 
+/* Ensure proper text flow and spacing */
+.cookie-card__title {
+  word-wrap: break-word;
+  hyphens: auto;
+  margin: 0 !important;
+}
+
+.cookie-card__description {
+  word-wrap: break-word;
+  line-height: 1.6;
+  margin: 0 !important;
+}
+
+.cookie-card__category {
+  margin: 0 !important;
+}
+
+/* Fix potential badge overlapping */
+.cookie-card__badges {
+  margin: 0 !important;
+}
+
+.cookie-card__meta {
+  margin: 0 !important;
+}
+
+.cookie-card__ingredients {
+  margin: 0 !important;
+}
+
+.cookie-card__nutrition {
+  margin: 0 !important;
+}
+
+/* Fix video placeholder spacing */
+.video-placeholder {
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Fix ingredients list spacing */
+.ingredients {
+  margin: 0 !important;
+  padding-left: 1.5rem; /* Ensure proper list indentation */
+}
+
+.ingredients li {
+  margin: 0 !important;
+}
+
 /* Scale card titles with container width */
 @container card (min-width: 24rem) {
   .cookie-card__title {
@@ -196,7 +291,18 @@
 @container card (min-width: 32rem) {
   .cookie-card__description {
     font-size: clamp(0.9rem, 2.5cqw, 1.1rem);
-    line-height: 1.5;
+    line-height: 1.6;
+  }
+}
+
+/* Ensure adequate spacing between elements */
+@container card (min-width: 28rem) {
+  .cookie-card__body > * {
+    margin-bottom: clamp(0.5rem, 2cqw, 0.75rem);
+  }
+  
+  .cookie-card__body > *:last-child {
+    margin-bottom: 0;
   }
 }
 
@@ -229,11 +335,14 @@
     columns: 2;
     column-gap: 1.5rem;
     column-rule: 1px solid hsl(35, 25%, 85%);
+    margin: 0 !important;
+    padding-left: 1.5rem;
   }
   
   .cookie-card:has(.ingredients li:nth-child(n+8)) .ingredients li {
     break-inside: avoid;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.25rem !important;
+    margin-top: 0 !important;
   }
 }
 
